@@ -22,20 +22,30 @@ The system models an **industrial operations platform** where Assets are the sou
 
 ## 🧠 Architecture Overview
 
-Frontend
-│
-▼
-API Gateway (8080)
-│
-├── Assets Service (8081)
-├── Maintenance Service (8082)
-├── Compliance Service (8083)
-└── Production Service (8084)
-
-Eureka Server (8761) – Service Discovery
+The system utilizes a **decentralized microservices pattern**. All external requests are routed through the **API Gateway**, while **Eureka** acts as the central brain for service discovery.
 
 
----
+
+```mermaid
+graph TD
+    Client[Frontend / Postman] -->|Port 8080| GW[API Gateway]
+    
+    subgraph Discovery
+        E[Eureka Server - 8761]
+    end
+    
+    subgraph Services
+        GW --> AS[Assets Service - 8081]
+        GW --> MS[Maintenance Service - 8082]
+        GW --> CS[Compliance Service - 8083]
+        GW --> PS[Production Service - 8084]
+    end
+
+    AS -.->|Register| E
+    MS -.->|Register| E
+    CS -.->|Register| E
+    PS -.->|Register| E
+```
 
 ## 🔗 Service Responsibilities
 
